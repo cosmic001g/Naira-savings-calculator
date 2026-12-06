@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naira Savings Calculator</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #0d1117; color: #e6edf3; display: flex; justify-content: center; padding: 20px; }
+  .card { background: #161b22; padding: 24px; border-radius: 12px; max-width: 360px; width: 100%; }
+  h1 { font-size: 22px; margin-top: 0; }
+  label { display: block; margin-top: 14px; font-size: 14px; }
+  input { width: 100%; padding: 10px; margin-top: 6px; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: #e6edf3; font-size: 16px; box-sizing: border-box; }
+  button { margin-top: 18px; width: 100%; padding: 12px; border: none; border-radius: 8px; background: #238636; color: white; font-size: 16px; }
+  #result { margin-top: 18px; font-size: 16px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>₦ Savings Calculator</h1>
+  <label>Savings goal (₦)<input type="number" id="goal" placeholder="e.g. 100000"></label>
+  <label>Already saved (₦)<input type="number" id="saved" placeholder="e.g. 5000"></label>
+  <label>Saving per week (₦)<input type="number" id="weekly" placeholder="e.g. 2500"></label>
+  <button onclick="calculate()">Calculate</button>
+  <div id="result"></div>
+</div>
+<script>
+function calculate() {
+  const goal = Number(document.getElementById('goal').value);
+  const saved = Number(document.getElementById('saved').value) || 0;
+  const weekly = Number(document.getElementById('weekly').value);
+  const out = document.getElementById('result');
+  if (!goal || !weekly || goal <= 0 || weekly <= 0) {
+    out.textContent = 'Please enter a goal and a weekly amount.';
+    return;
+  }
+  const left = goal - saved;
+  if (left <= 0) { out.textContent = 'You have already reached your goal!'; return; }
+  const weeks = Math.ceil(left / weekly);
+  const date = new Date();
+  date.setDate(date.getDate() + weeks * 7);
+  out.innerHTML = '₦' + left.toLocaleString() + ' left to save.<br>' +
+    'That takes <b>' + weeks + ' weeks</b> (about ' + (weeks / 4.33).toFixed(1) + ' months).<br>' +
+    'Goal date: <b>' + date.toDateString() + '</b>';
+}
+</script>
+</body>
+</html>
